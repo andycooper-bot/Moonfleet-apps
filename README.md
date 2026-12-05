@@ -30,3 +30,7 @@ Turn on GitHub Pages: **Settings → Pages → Deploy from a branch → `main` /
 The top-level `index.html` forwards to the stay planner, so that link is the one to put on a QR code in the house.
 
 Nothing private (Wi-Fi password, key box codes) should go in this repo, as it is public.
+
+## NYE 2026 sign-up
+
+`nye-2026/index.html` is a sign-up page for New Year's Eve 2026 (who's coming, who's staying, what they're bringing). Entries are posted to a private Zapier workflow, which writes them to `nye-2026/rsvps.json`. Everything in that file is public.

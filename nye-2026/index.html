@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NYE 2026 at the Coopers</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, party-host, easy. IDEA: a host's party sign-up card pinned to the fridge, at midnight.
+   PICTURE: the sign-up form and the "what's covered" board, with a small firework burst by the title.
+   COLOUR+TYPE: aubergine night ground, cream ink, coral spark; DM Serif Display + Inter.
+   LAYOUT: one column, form first, then what's covered, who's coming, then the menu. */
+:root{color-scheme:light dark;--bg:light-dark(#fbf6f1,#1e0d24);--card:light-dark(#fff,#2b1533);--ink:light-dark(#2a1230,#f6ece4);--soft:light-dark(#6d5a70,#c9b6c9);--line:light-dark(#e8dcdf,#46304d);--spark:#ff6f7d;--band:light-dark(#2a1230,#140818);--bandink:#f6ece4}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"DM Serif Display",Georgia,serif;font-weight:400;line-height:1.05;text-wrap:balance;margin:0}
+.wrap{max-width:760px;margin:0 auto;padding:0 max(5vw,16px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--band);color:var(--bandink);padding:28px 0 26px}
+.top .wrap{display:flex;gap:18px;align-items:center;justify-content:space-between}
+.top h1{font-size:clamp(32px,6vw,48px)}
+.top p{margin:6px 0 0;color:#e4cfdc}
+.top svg{flex:none;width:96px;height:96px}
+.burst line{stroke:var(--spark);stroke-width:3;stroke-linecap:round;animation:pop 2.4s ease-out infinite;transform-origin:50px 50px}
+@keyframes pop{0%{opacity:0;transform:scale(.3)}25%{opacity:1}100%{opacity:0;transform:scale(1.05)}}
+@media(max-width:480px){.top svg{width:64px;height:64px}}
+</style>
+<header class="top"><div class="wrap">
+  <div>
+    <h1>New Year's Eve at the Coopers</h1>
+    <p>Thursday 31 December 2026. We're doing the mains. Tell us if you're staying and what you can bring.</p>
+  </div>
+  <svg viewBox="0 0 100 100" aria-hidden="true"><g class="burst" id="burst"></g><circle cx="50" cy="50" r="4" fill="#f6ece4"/></svg>
+</div></header>
+
+<style>
+.band{padding:clamp(24px,4vw,44px) 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:clamp(16px,3vw,26px)}
+h2{font-size:clamp(26px,4vw,32px);margin-bottom:6px}
+.sub{color:var(--soft);margin:0 0 18px}
+label{display:block;font-weight:600;font-size:14px;margin:14px 0 6px}
+input,select,textarea{width:100%;font:16px Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:11px 12px;min-height:44px}
+textarea{min-height:70px;resize:vertical}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:3px solid var(--spark);outline-offset:1px}
+.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg button{flex:1 1 30%}
+button{font:600 15px Inter,system-ui,sans-serif;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 14px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--spark);border-color:var(--spark);color:#2a0a12}
+.bring{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr) 44px;gap:8px;margin-bottom:8px}
+.bring button{padding:0}
+.primary{background:var(--spark);border-color:var(--spark);color:#2a0a12;width:100%;margin-top:18px;font-size:16px}
+.ghost{margin-top:4px}
+.msg{min-height:1.4em;margin:10px 0 0;color:var(--soft);font-size:14px}
+@media(max-width:520px){.bring{grid-template-columns:minmax(0,1fr) 44px}.bring select{grid-column:1/-1}}
+</style>
+<section class="band"><div class="wrap">
+  <form class="card" id="form" novalidate>
+    <h2 id="formTitle">Count us in</h2>
+    <p class="sub" id="formSub">One entry per household. You can come back on the same phone and change it.</p>
+    <div id="offline" class="msg" hidden></div>
+
+    <label for="name">Your names</label>
+    <input id="name" autocomplete="off" placeholder="e.g. Gemma and Ben" maxlength="80">
+
+    <div class="row">
+      <div><label for="adults">Adults</label><input id="adults" type="number" inputmode="numeric" min="0" max="20" value="2"></div>
+      <div><label for="kids">Children</label><input id="kids" type="number" inputmode="numeric" min="0" max="20" value="0"></div>
+    </div>
+
+    <label id="stayLbl">Staying the night?</label>
+    <div class="seg" role="group" aria-labelledby="stayLbl" id="stay">
+      <button type="button" data-v="yes">Yes please</button>
+      <button type="button" data-v="no">Going home</button>
+      <button type="button" data-v="maybe">Not sure yet</button>
+    </div>
+
+    <label>What you'll bring</label>
+    <div id="bringRows"></div>
+    <button type="button" class="ghost" id="addRow">+ Add another dish</button>
+
+    <label for="notes">Dietary needs or anything else (everyone with the link can see this)</label>
+    <textarea id="notes" maxlength="400" placeholder="Allergies, veggies, kids' bedtimes…"></textarea>
+
+    <button class="primary" id="save" type="submit">Save</button>
+    <p class="msg" id="status" role="status"></p>
+  </form>
+</div></section>
+
+<style>
+.covered{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px}
+.cat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.cat h3{margin:0 0 2px;font-size:17px}
+.cat .hint{color:var(--soft);font-size:13px;margin:0 0 8px}
+.cat ul{margin:0;padding:0;list-style:none}
+.cat li{padding:6px 0;border-top:1px solid var(--line);font-size:15px}
+.cat li small{display:block;color:var(--soft);font-size:13px}
+.cat .gap{color:var(--spark);font-weight:600;font-size:14px}
+.stats{display:flex;flex-wrap:wrap;gap:10px 28px;margin:0 0 18px}
+.stats div{font-size:14px;color:var(--soft)}
+.stats b{display:block;font:400 clamp(30px,5vw,40px)/1 "DM Serif Display",Georgia,serif;color:var(--ink)}
+</style>
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>What's covered</h2>
+  <p class="sub">Check for gaps before you choose. Coral means nobody has signed up yet. New entries can take a minute to appear.</p>
+  <div class="stats" id="stats"></div>
+  <div class="covered" id="covered"></div>
+</div></section>
+
+<style>
+.guests{list-style:none;margin:0;padding:0}
+.guests li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:12px 0;border-top:1px solid var(--line)}
+.guests .n{font-weight:600}
+.guests .s{white-space:nowrap;font-size:14px;color:var(--soft)}
+.guests .d{grid-column:1/-1;font-size:14px;color:var(--soft)}
+.empty{color:var(--soft)}
+</style>
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>Who's coming</h2>
+  <ul class="guests" id="guests"><li class="empty">Loading…</li></ul>
+</div></section>
+
+<style>
+.menu{background:var(--band);color:var(--bandink)}
+.menu .sub{color:#d9c4d3}
+.dishes{list-style:none;margin:0;padding:0}
+.dishes li{padding:12px 0;border-top:1px solid #4a2e52}
+.dishes b{display:block;font-weight:600}
+.dishes span{color:#d9c4d3;font-size:15px}
+</style>
+<section class="band menu"><div class="wrap">
+  <h2>Our menu</h2>
+  <p class="sub">A Middle Eastern sharing feast. We'll have it ready by about 8pm.</p>
+  <ul class="dishes">
+    <li><b>Slow-roast harissa lamb shoulder</b><span>Cooked low for most of the afternoon and pulled apart at the table</span></li>
+    <li><b>Orange harissa chicken</b><span>Sticky traybakes, with a plain version for the kids</span></li>
+    <li><b>Squash and chickpea tagine (v)</b><span>The vegetarian main, and plenty for anyone else who wants some</span></li>
+    <li><b>Jewelled rice, flatbreads and minted yoghurt</b><span>With pomegranate, pistachios and herbs</span></li>
+    <li><b>After midnight: sausage sandwiches</b><span>Veggie sausages too</span></li>
+  </ul>
+</div></section>
+
+<script>
+{
+const HOOK="https://hooks.zapier.com/hooks/catch/12032342/UTsMYouhcrDfLve6/";
+const DATA_API="https://api.github.com/repos/andycooper-bot/Moonfleet-apps/contents/nye-2026/rsvps.json?ref=main";
+const DATA_RAW="https://raw.githubusercontent.com/andycooper-bot/Moonfleet-apps/main/nye-2026/rsvps.json";
+const CATS=[
+ {k:"canapes",t:"Canapés and nibbles",h:"Something to hand round with drinks"},
+ {k:"starters",t:"Starters and mezze",h:"Hummus, dips, falafel, olives"},
+ {k:"salads",t:"Salads and sides",h:"Tabbouleh, fattoush, roast veg, slaw"},
+ {k:"desserts",t:"Desserts",h:"Pavlova, cheesecake, trifle, brownies"},
+ {k:"cheese",t:"Cheese and crackers",h:"A board for later in the evening"},
+ {k:"drinks",t:"Drinks and fizz",h:"Bubbles for midnight, soft drinks for the kids"},
+ {k:"other",t:"Something else",h:"Games, sparklers, breakfast pastries"}];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const STAY={yes:"Staying",no:"Going home",maybe:"Not sure"};
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+
+$("burst").innerHTML=Array.from({length:12},(_,i)=>{const a=i*Math.PI/6;return `<line x1="${50+Math.cos(a)*14}" y1="${50+Math.sin(a)*14}" x2="${50+Math.cos(a)*40}" y2="${50+Math.sin(a)*40}" style="animation-delay:${(i%3)*.15}s"/>`}).join("");
+
+let myId=store.get("nye26-id");
+if(!myId){myId=(crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random().toString(16).slice(2)).replace(/[^a-z0-9-]/gi,"");store.set("nye26-id",myId)}
+let stay="yes",entries=[],pending=null;
+
+function bringRow(cat="canapes",item=""){
+  const d=document.createElement("div");d.className="bring";
+  d.innerHTML=`<select aria-label="Type of dish">${CATS.map(c=>`<option value="${c.k}">${c.t}</option>`).join("")}</select><input aria-label="Dish" maxlength="80" placeholder="e.g. Lemon tart"><button type="button" aria-label="Remove dish">✕</button>`;
+  d.querySelector("select").value=CATS.some(c=>c.k===cat)?cat:"other";d.querySelector("input").value=item;
+  d.querySelector("button").onclick=()=>{d.remove();if(!$("bringRows").children.length)bringRow()};
+  $("bringRows").appendChild(d);
+}
+function setStay(v){stay=v;for(const b of $("stay").children)b.setAttribute("aria-pressed",String(b.dataset.v===v))}
+$("stay").onclick=e=>{const b=e.target.closest("button");if(b)setStay(b.dataset.v)};
+$("addRow").onclick=()=>bringRow();
+setStay("yes");bringRow();
+
+function fillForm(e){
+  $("name").value=e.name||"";$("adults").value=e.adults??2;$("kids").value=e.kids??0;
+  setStay(STAY[e.stay]?e.stay:"yes");$("notes").value=e.notes||"";
+  $("bringRows").innerHTML="";(e.bring?.length?e.bring:[{cat:"canapes",item:""}]).forEach(b=>bringRow(b.cat,b.item));
+  $("formTitle").textContent="Your entry";$("formSub").textContent="Change anything and save again.";$("save").textContent="Update";
+}
+
+function merged(){
+  const list=entries.filter(e=>!(pending&&e.id===pending.id));
+  if(pending)list.push(pending);
+  return list.filter(e=>e&&e.name);
+}
+function render(){
+  const all=merged();
+  const adults=all.reduce((s,e)=>s+(+e.adults||0),0),kids=all.reduce((s,e)=>s+(+e.kids||0),0);
+  const staying=all.filter(e=>e.stay==="yes").reduce((s,e)=>s+(+e.adults||0)+(+e.kids||0),0);
+  const unsure=all.filter(e=>e.stay==="maybe").length;
+  $("stats").innerHTML=`<div><b>${adults+kids}</b>people (${adults} adults, ${kids} children)</div><div><b>${staying}</b>staying over</div><div><b>${unsure}</b>${unsure===1?"household":"households"} not sure</div>`;
+  $("covered").innerHTML=CATS.map(c=>{
+    const items=[];all.forEach(e=>(Array.isArray(e.bring)?e.bring:[]).forEach(b=>{if(b&&b.cat===c.k&&String(b.item||"").trim())items.push({item:b.item,who:e.name})}));
+    return `<div class="cat"><h3>${c.t}</h3><p class="hint">${c.h}</p>${items.length?`<ul>${items.map(i=>`<li>${esc(i.item)}<small>${esc(i.who||"Someone")}</small></li>`).join("")}</ul>`:`<p class="gap">Nobody yet</p>`}</div>`}).join("");
+  $("guests").innerHTML=all.length?all.slice().sort((a,b)=>String(a.name).localeCompare(String(b.name))).map(e=>{
+    const n=(+e.adults||0)+(+e.kids||0);
+    const bring=(Array.isArray(e.bring)?e.bring:[]).filter(b=>b&&String(b.item||"").trim()).map(b=>esc(b.item)).join(", ");
+    return `<li><span class="n">${esc(e.name)}</span><span class="s">${n} ${n===1?"person":"people"} · ${esc(STAY[e.stay]||"")}</span>${bring?`<span class="d">Bringing ${bring}</span>`:""}${e.notes?`<span class="d">Note: ${esc(e.notes)}</span>`:""}</li>`}).join(""):`<li class="empty">No one yet. Be the first.</li>`;
+}
+
+function b64utf8(s){const bin=atob(s.replace(/\s/g,""));return new TextDecoder().decode(Uint8Array.from(bin,c=>c.charCodeAt(0)))}
+async function load(first){
+  let list=null;
+  try{const r=await fetch(DATA_API,{headers:{Accept:"application/vnd.github+json"},cache:"no-store"});if(r.ok){const j=await r.json();list=JSON.parse(b64utf8(j.content))}}catch(e){}
+  if(!list){try{const r=await fetch(DATA_RAW+"?t="+Date.now());if(r.ok)list=await r.json()}catch(e){}}
+  if(!Array.isArray(list)){if(first)$("guests").innerHTML='<li class="empty">Couldn\'t load the list just now. Try again in a minute.</li>';return}
+  entries=list;
+  const mine=entries.find(e=>e.id===myId);
+  if(pending&&mine&&mine.at>=pending.at)pending=null;
+  if(first){const saved=pending||mine;if(saved)fillForm(saved)}
+  render();
+}
+
+$("form").onsubmit=async ev=>{
+  ev.preventDefault();
+  const name=$("name").value.trim();
+  if(!name){$("status").textContent="Add your names first.";$("name").focus();return}
+  const bring=[...$("bringRows").children].map(r=>({cat:r.querySelector("select").value,item:r.querySelector("input").value.trim()})).filter(b=>b.item);
+  const data={id:myId,name,adults:Math.max(0,Math.min(20,+$("adults").value||0)),kids:Math.max(0,Math.min(20,+$("kids").value||0)),stay,bring,notes:$("notes").value.trim(),at:Date.now()};
+  $("save").disabled=true;$("status").textContent="Saving…";
+  try{
+    await fetch(HOOK,{method:"POST",mode:"no-cors",body:new URLSearchParams({payload:JSON.stringify(data)})});
+    pending=data;store.set("nye26-pending",JSON.stringify(data));
+    $("status").textContent="Saved. Thank you! It may take a minute to show for everyone.";fillForm(data);render();
+    setTimeout(()=>load(false),20000);setTimeout(()=>load(false),60000);
+  }catch(err){$("status").textContent="Couldn't save. Check your connection and try again."}
+  finally{$("save").disabled=false}
+};
+
+try{const p=JSON.parse(store.get("nye26-pending")||"null");if(p&&p.id===myId&&Date.now()-p.at<10*60000)pending=p}catch(e){}
+render();load(true);
+}
+</script>
+</body>
+</html>
