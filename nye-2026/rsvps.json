@@ -1,17 +1,1 @@
-[
- {
-  "id": "ee6c4684-5d27-4070-b5ee-1b3f9619f2c1",
-  "name": "Claude test (delete me)",
-  "adults": 2,
-  "kids": 0,
-  "stay": "yes",
-  "bring": [
-   {
-    "cat": "canapes",
-    "item": "Test brownies"
-   }
-  ],
-  "notes": "",
-  "at": 1796505786012
- }
-]
+[]
