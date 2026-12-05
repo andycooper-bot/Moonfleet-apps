@@ -3,69 +3,84 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
 <title>NYE 2026 at the Coopers</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Great+Vibes&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* VOICE: warm, party-host, easy. IDEA: a host's party sign-up card pinned to the fridge, at midnight.
-   PICTURE: the sign-up form and the "what's covered" board, with a small firework burst by the title.
-   COLOUR+TYPE: aubergine night ground, cream ink, coral spark; DM Serif Display + Inter.
-   LAYOUT: one column, form first, then what's covered, who's coming, then the menu. */
-:root{color-scheme:light dark;--bg:light-dark(#fbf6f1,#1e0d24);--card:light-dark(#fff,#2b1533);--ink:light-dark(#2a1230,#f6ece4);--soft:light-dark(#6d5a70,#c9b6c9);--line:light-dark(#e8dcdf,#46304d);--spark:#ff6f7d;--band:light-dark(#2a1230,#140818);--bandink:#f6ece4}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+/* VOICE: a party invitation — glamorous, warm, a bit of fizz.
+   IDEA: a gold-foil invitation card on a midnight sky full of fireworks.
+   PICTURE: full-width night sky with animated bursts, a foil "2027" and a countdown.
+   COLOUR+TYPE: midnight #0b0820, champagne gold, rose and silver sparks; Playfair Display, Great Vibes, Inter.
+   LAYOUT: sky header, confetti rule, sign-up card, what's covered, guests, menu card. */
+:root{color-scheme:dark;--sky:#0b0820;--sky2:#1a1140;--card:#151033;--line:#3a2f6b;--ink:#f7f1e6;--soft:#bfb4d9;--gold:#e9c46a;--gold2:#fff1c1;--rose:#ff6fa3;--silver:#cfd8ff}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2{font-family:"DM Serif Display",Georgia,serif;font-weight:400;line-height:1.05;text-wrap:balance;margin:0}
-.wrap{max-width:760px;margin:0 auto;padding:0 max(5vw,16px)}
+body{margin:0;background:radial-gradient(1200px 600px at 50% -10%,#2a1a5e 0%,var(--sky) 60%) fixed,var(--sky);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;font-weight:700;line-height:1.08;text-wrap:balance;margin:0}
+.wrap{max-width:780px;margin:0 auto;padding:0 max(5vw,16px)}
+.foil{background:linear-gradient(100deg,#b8862f 0%,var(--gold2) 22%,var(--gold) 40%,#a9772a 58%,var(--gold2) 76%,#c9963c 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 
 <style>
-.top{background:var(--band);color:var(--bandink);padding:28px 0 26px}
-.top .wrap{display:flex;gap:18px;align-items:center;justify-content:space-between}
-.top h1{font-size:clamp(32px,6vw,48px)}
-.top p{margin:6px 0 0;color:#e4cfdc}
-.top svg{flex:none;width:96px;height:96px}
-.burst line{stroke:var(--spark);stroke-width:3;stroke-linecap:round;animation:pop 2.4s ease-out infinite;transform-origin:50px 50px}
-@keyframes pop{0%{opacity:0;transform:scale(.3)}25%{opacity:1}100%{opacity:0;transform:scale(1.05)}}
-@media(max-width:480px){.top svg{width:64px;height:64px}}
+.sky{position:relative;overflow:hidden;padding:clamp(40px,8vw,84px) 0 clamp(34px,6vw,56px);text-align:center;border-bottom:1px solid #2c2260}
+.sky svg.fw{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.sky .wrap{position:relative}
+.script{font-family:"Great Vibes",cursive;font-size:clamp(30px,6vw,46px);color:var(--gold2);line-height:1}
+.year{font:700 clamp(84px,20vw,168px)/.9 "Playfair Display",Georgia,serif;letter-spacing:.02em;margin:6px 0 4px;filter:drop-shadow(0 4px 24px rgba(233,196,106,.35))}
+.sky h1{font-size:clamp(24px,4.6vw,36px);font-weight:500;font-style:italic}
+.when{margin:10px 0 0;color:var(--soft)}
+.count{display:inline-flex;gap:clamp(10px,3vw,22px);margin-top:22px;padding:12px 20px;border:1px solid rgba(233,196,106,.45);border-radius:999px;background:rgba(11,8,32,.55);backdrop-filter:blur(4px)}
+.count div{font-size:12px;color:var(--soft);text-transform:lowercase}
+.count b{display:block;font:700 clamp(22px,4.5vw,30px)/1 "Playfair Display",Georgia,serif;color:var(--gold2);font-variant-numeric:tabular-nums}
+.burst circle{animation:boom 3.6s ease-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes boom{0%{transform:translate(0,0) scale(.2);opacity:0}12%{opacity:1}100%{transform:translate(var(--dx),var(--dy)) scale(1);opacity:0}}
+.star{animation:tw 3s ease-in-out infinite}
+@keyframes tw{50%{opacity:.25}}
+.confetti{height:14px;background:repeating-linear-gradient(90deg,var(--gold) 0 14px,transparent 14px 22px,var(--rose) 22px 30px,transparent 30px 40px,var(--silver) 40px 50px,transparent 50px 60px);opacity:.75;mask:linear-gradient(90deg,transparent,#000 15%,#000 85%,transparent)}
 </style>
-<header class="top"><div class="wrap">
-  <div>
+<header class="sky">
+  <svg class="fw" id="fw" aria-hidden="true" preserveAspectRatio="xMidYMid slice" viewBox="0 0 1000 520"></svg>
+  <div class="wrap">
+    <div class="script">You're invited to see in</div>
+    <div class="year foil" aria-hidden="true">2027</div>
     <h1>New Year's Eve at the Coopers</h1>
-    <p>Thursday 31 December 2026. We're doing the mains. Tell us if you're staying and what you can bring.</p>
+    <p class="when">Thursday 31 December 2026 · stay the night, bring a dish, we'll do the mains</p>
+    <div class="count" id="count" aria-label="Countdown to midnight"></div>
   </div>
-  <svg viewBox="0 0 100 100" aria-hidden="true"><g class="burst" id="burst"></g><circle cx="50" cy="50" r="4" fill="#f6ece4"/></svg>
-</div></header>
+</header>
+<div class="confetti" aria-hidden="true"></div>
 
 <style>
-.band{padding:clamp(24px,4vw,44px) 0}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:clamp(16px,3vw,26px)}
-h2{font-size:clamp(26px,4vw,32px);margin-bottom:6px}
+.band{padding:clamp(28px,5vw,52px) 0}
+.card{background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,0)) ,var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,3.4vw,30px);box-shadow:0 0 0 1px rgba(233,196,106,.12) inset,0 20px 50px rgba(0,0,0,.35);position:relative}
+.card::before{content:"";position:absolute;inset:8px;border:1px solid rgba(233,196,106,.22);border-radius:12px;pointer-events:none}
+h2{font-size:clamp(26px,4.4vw,34px);margin-bottom:6px}
 .sub{color:var(--soft);margin:0 0 18px}
-label{display:block;font-weight:600;font-size:14px;margin:14px 0 6px}
-input,select,textarea{width:100%;font:16px Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:11px 12px;min-height:44px}
+label{display:block;font-weight:600;font-size:14px;margin:16px 0 6px;color:var(--gold2)}
+input,select,textarea{width:100%;font:16px Inter,system-ui,sans-serif;color:var(--ink);background:#0e0a26;border:1px solid var(--line);border-radius:10px;padding:11px 12px;min-height:44px}
+select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--gold) 50%),linear-gradient(135deg,var(--gold) 50%,transparent 50%);background-position:calc(100% - 18px) 52%,calc(100% - 13px) 52%;background-size:5px 5px;background-repeat:no-repeat;padding-right:30px}
 textarea{min-height:70px;resize:vertical}
-input:focus,select:focus,textarea:focus,button:focus-visible{outline:3px solid var(--spark);outline-offset:1px}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
 .row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .seg{display:flex;flex-wrap:wrap;gap:8px}
 .seg button{flex:1 1 30%}
-button{font:600 15px Inter,system-ui,sans-serif;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 14px;cursor:pointer}
-.seg button[aria-pressed=true]{background:var(--spark);border-color:var(--spark);color:#2a0a12}
-.bring{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr) 44px;gap:8px;margin-bottom:8px}
+button{font:600 15px Inter,system-ui,sans-serif;min-height:44px;border-radius:10px;border:1px solid var(--line);background:#0e0a26;color:var(--ink);padding:0 14px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#241a05}
+.bring{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 44px;gap:8px;margin-bottom:8px}
 .bring button{padding:0}
-.primary{background:var(--spark);border-color:var(--spark);color:#2a0a12;width:100%;margin-top:18px;font-size:16px}
-.ghost{margin-top:4px}
+.primary{background:linear-gradient(100deg,#c9963c,var(--gold2),var(--gold));border:0;color:#241a05;width:100%;margin-top:20px;font-size:16px;letter-spacing:.01em}
+.ghost{margin-top:4px;color:var(--gold2)}
 .msg{min-height:1.4em;margin:10px 0 0;color:var(--soft);font-size:14px}
+.claim{margin:0 0 6px;font-size:14px;color:var(--soft)}
 @media(max-width:520px){.bring{grid-template-columns:minmax(0,1fr) 44px}.bring select{grid-column:1/-1}}
 </style>
 <section class="band"><div class="wrap">
   <form class="card" id="form" novalidate>
-    <h2 id="formTitle">Count us in</h2>
-    <p class="sub" id="formSub">One entry per household. You can come back on the same phone and change it.</p>
-    <div id="offline" class="msg" hidden></div>
+    <h2 class="foil" id="formTitle">Count us in</h2>
+    <p class="sub" id="formSub">One entry per household. Come back on the same phone to change it. Already replied on WhatsApp? Find your name under "Who's coming" and tap "This is us".</p>
 
     <label for="name">Your names</label>
     <input id="name" autocomplete="off" placeholder="e.g. Gemma and Ben" maxlength="80">
@@ -87,7 +102,7 @@ button{font:600 15px Inter,system-ui,sans-serif;min-height:44px;border-radius:10
     <button type="button" class="ghost" id="addRow">+ Add another dish</button>
 
     <label for="notes">Dietary needs or anything else (everyone with the link can see this)</label>
-    <textarea id="notes" maxlength="400" placeholder="Allergies, veggies, kids' bedtimes…"></textarea>
+    <textarea id="notes" maxlength="400" placeholder="Allergies, vegans, kids' bedtimes…"></textarea>
 
     <button class="primary" id="save" type="submit">Save</button>
     <p class="msg" id="status" role="status"></p>
@@ -95,31 +110,36 @@ button{font:600 15px Inter,system-ui,sans-serif;min-height:44px;border-radius:10
 </div></section>
 
 <style>
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:12px;margin:0 0 20px}
+.stat{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:rgba(21,16,51,.7)}
+.stat b{display:block;font:700 clamp(28px,5vw,38px)/1 "Playfair Display",Georgia,serif;color:var(--gold2)}
+.stat span{font-size:14px;color:var(--soft)}
 .covered{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px}
-.cat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
-.cat h3{margin:0 0 2px;font-size:17px}
+.cat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;border-top:3px solid var(--c,var(--gold))}
+.cat h3{font-size:19px;margin:0 0 2px}
 .cat .hint{color:var(--soft);font-size:13px;margin:0 0 8px}
 .cat ul{margin:0;padding:0;list-style:none}
-.cat li{padding:6px 0;border-top:1px solid var(--line);font-size:15px}
+.cat li{padding:7px 0;border-top:1px solid var(--line);font-size:15px}
 .cat li small{display:block;color:var(--soft);font-size:13px}
-.cat .gap{color:var(--spark);font-weight:600;font-size:14px}
-.stats{display:flex;flex-wrap:wrap;gap:10px 28px;margin:0 0 18px}
-.stats div{font-size:14px;color:var(--soft)}
-.stats b{display:block;font:400 clamp(30px,5vw,40px)/1 "DM Serif Display",Georgia,serif;color:var(--ink)}
+.cat .gap{color:var(--rose);font-weight:600;font-size:14px;margin:0}
+.note{margin:18px 0 0;padding:12px 14px;border-left:3px solid var(--gold);background:rgba(233,196,106,.07);border-radius:0 10px 10px 0;font-size:15px}
 </style>
 <section class="band" style="padding-top:0"><div class="wrap">
   <h2>What's covered</h2>
-  <p class="sub">Check for gaps before you choose. Coral means nobody has signed up yet. New entries can take a minute to appear.</p>
+  <p class="sub">Check for gaps before you choose. Pink means nobody has signed up yet. New entries can take a minute to appear.</p>
   <div class="stats" id="stats"></div>
   <div class="covered" id="covered"></div>
+  <p class="note"><b>Sleeping:</b> there's room for everyone to stay. Kids may need to bring roll mats, and some can sleep in the garden room.</p>
 </div></section>
 
 <style>
 .guests{list-style:none;margin:0;padding:0}
-.guests li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:12px 0;border-top:1px solid var(--line)}
-.guests .n{font-weight:600}
-.guests .s{white-space:nowrap;font-size:14px;color:var(--soft)}
+.guests li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:14px 0;border-top:1px solid var(--line)}
+.guests .n{font-weight:600;font-size:17px}
+.guests .s{white-space:nowrap;font-size:14px;color:var(--gold2)}
 .guests .d{grid-column:1/-1;font-size:14px;color:var(--soft)}
+.guests .me{grid-column:1/-1;justify-self:start;min-height:36px;font-size:14px;padding:0 12px;color:var(--gold2);border-color:rgba(233,196,106,.5)}
+.wa{font-size:12px;color:var(--soft);border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;white-space:nowrap}
 .empty{color:var(--soft)}
 </style>
 <section class="band" style="padding-top:0"><div class="wrap">
@@ -128,44 +148,72 @@ button{font:600 15px Inter,system-ui,sans-serif;min-height:44px;border-radius:10
 </div></section>
 
 <style>
-.menu{background:var(--band);color:var(--bandink)}
-.menu .sub{color:#d9c4d3}
-.dishes{list-style:none;margin:0;padding:0}
-.dishes li{padding:12px 0;border-top:1px solid #4a2e52}
-.dishes b{display:block;font-weight:600}
-.dishes span{color:#d9c4d3;font-size:15px}
+.menu .card{text-align:center}
+.menu .script{font-size:clamp(34px,6vw,44px);margin-bottom:2px}
+.dishes{list-style:none;margin:18px 0 0;padding:0}
+.dishes li{padding:14px 0;border-top:1px dashed rgba(233,196,106,.3)}
+.dishes b{display:block;font:500 19px/1.3 "Playfair Display",Georgia,serif;color:var(--gold2)}
+.dishes span{color:var(--soft);font-size:15px}
+.foot{text-align:center;color:var(--soft);font-size:13px;padding:10px 0 40px}
 </style>
-<section class="band menu"><div class="wrap">
-  <h2>Our menu</h2>
-  <p class="sub">A Middle Eastern sharing feast. We'll have it ready by about 8pm.</p>
-  <ul class="dishes">
-    <li><b>Slow-roast harissa lamb shoulder</b><span>Cooked low for most of the afternoon and pulled apart at the table</span></li>
-    <li><b>Orange harissa chicken</b><span>Sticky traybakes, with a plain version for the kids</span></li>
-    <li><b>Squash and chickpea tagine (v)</b><span>The vegetarian main, and plenty for anyone else who wants some</span></li>
-    <li><b>Jewelled rice, flatbreads and minted yoghurt</b><span>With pomegranate, pistachios and herbs</span></li>
-    <li><b>After midnight: sausage sandwiches</b><span>Veggie sausages too</span></li>
-  </ul>
+<section class="band menu" style="padding-top:0"><div class="wrap">
+  <div class="card">
+    <div class="script">The menu</div>
+    <p class="sub" style="margin:0">A Middle Eastern sharing feast, cooked by Rachel and Andy</p>
+    <ul class="dishes">
+      <li><b>Slow-roast harissa lamb shoulder</b><span>Cooked low all afternoon and pulled apart at the table</span></li>
+      <li><b>Orange harissa chicken</b><span>Sticky traybakes</span></li>
+      <li><b>Squash and chickpea tagine</b><span>Vegetarian and vegan</span></li>
+      <li><b>Jewelled rice, plain rice and flatbreads</b><span>With pomegranate, pistachios and herbs</span></li>
+      <li><b>A tray of sausages</b><span>For the kids, and anyone else</span></li>
+      <li><b>After midnight: sausage sandwiches</b><span>Veggie sausages too</span></li>
+    </ul>
+  </div>
 </div></section>
+<p class="foot">Happy New Year from Rachel, Andy, Emily and Arthur</p>
 
 <script>
 {
 const HOOK="https://hooks.zapier.com/hooks/catch/12032342/UTsMYouhcrDfLve6/";
 const DATA_API="https://api.github.com/repos/andycooper-bot/Moonfleet-apps/contents/nye-2026/rsvps.json?ref=main";
 const DATA_RAW="https://raw.githubusercontent.com/andycooper-bot/Moonfleet-apps/main/nye-2026/rsvps.json";
+const EXPECTED={adults:12,kids:14};
 const CATS=[
- {k:"canapes",t:"Canapés and nibbles",h:"Something to hand round with drinks"},
- {k:"starters",t:"Starters and mezze",h:"Hummus, dips, falafel, olives"},
- {k:"salads",t:"Salads and sides",h:"Tabbouleh, fattoush, roast veg, slaw"},
- {k:"desserts",t:"Desserts",h:"Pavlova, cheesecake, trifle, brownies"},
- {k:"cheese",t:"Cheese and crackers",h:"A board for later in the evening"},
- {k:"drinks",t:"Drinks and fizz",h:"Bubbles for midnight, soft drinks for the kids"},
- {k:"other",t:"Something else",h:"Games, sparklers, breakfast pastries"}];
+ {k:"canapes",t:"Canapés and nibbles",h:"Something to hand round with drinks",c:"#e9c46a"},
+ {k:"starters",t:"Starters and mezze",h:"Hummus, dips, falafel, olives",c:"#ff6fa3"},
+ {k:"salads",t:"Salads and sides",h:"Tabbouleh, fattoush, roast veg, slaw",c:"#8be0c0"},
+ {k:"desserts",t:"Desserts",h:"Pavlova, cheesecake, trifle, brownies",c:"#cfd8ff"},
+ {k:"cheese",t:"Cheese and crackers",h:"A board for later in the evening",c:"#f4a259"},
+ {k:"drinks",t:"Drinks and fizz",h:"Bubbles for midnight, soft drinks for the kids",c:"#fff1c1"},
+ {k:"other",t:"Something else",h:"Games, sparklers, breakfast pastries",c:"#b79cff"}];
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const STAY={yes:"Staying",no:"Going home",maybe:"Not sure"};
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 
-$("burst").innerHTML=Array.from({length:12},(_,i)=>{const a=i*Math.PI/6;return `<line x1="${50+Math.cos(a)*14}" y1="${50+Math.sin(a)*14}" x2="${50+Math.cos(a)*40}" y2="${50+Math.sin(a)*40}" style="animation-delay:${(i%3)*.15}s"/>`}).join("");
+// fireworks sky
+(function(){
+  const cols=["#e9c46a","#fff1c1","#ff6fa3","#cfd8ff","#8be0c0","#b79cff"];
+  let stars="",bursts="";
+  for(let i=0;i<70;i++){const x=(i*137.5)%1000,y=(i*71.3)%520,r=(i%5===0)?1.6:.9;stars+=`<circle class="star" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}" fill="#fff" opacity=".7" style="animation-delay:${(i%9)*.35}s"/>`}
+  const spots=[[150,140],[840,120],[500,90],[300,300],[720,290],[930,360],[70,360]];
+  spots.forEach(([cx,cy],b)=>{
+    const col=cols[b%cols.length],n=18,R=60+(b%3)*22,delay=(b*0.55).toFixed(2);
+    let g=`<g class="burst">`;
+    for(let i=0;i<n;i++){const a=i/n*Math.PI*2,dx=(Math.cos(a)*R).toFixed(1),dy=(Math.sin(a)*R+12).toFixed(1);g+=`<circle cx="${cx}" cy="${cy}" r="${i%2?2.2:3}" fill="${col}" style="--dx:${dx}px;--dy:${dy}px;animation-delay:${delay}s"/>`}
+    bursts+=g+`</g>`;
+  });
+  $("fw").innerHTML=stars+bursts;
+})();
+
+// countdown to midnight 1 Jan 2027 UK time (GMT)
+function tick(){
+  const ms=Date.UTC(2027,0,1,0,0,0)-Date.now();
+  if(ms<=0){$("count").innerHTML='<div><b>Happy New Year!</b></div>';return}
+  const d=Math.floor(ms/864e5),h=Math.floor(ms/36e5)%24,m=Math.floor(ms/6e4)%60,s=Math.floor(ms/1e3)%60;
+  $("count").innerHTML=[[d,"days"],[h,"hours"],[m,"mins"],[s,"secs"]].map(([v,l])=>`<div><b>${String(v).padStart(2,"0")}</b>${l}</div>`).join("");
+}
+tick();setInterval(tick,1000);
 
 let myId=store.get("nye26-id");
 if(!myId){myId=(crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random().toString(16).slice(2)).replace(/[^a-z0-9-]/gi,"");store.set("nye26-id",myId)}
@@ -195,20 +243,33 @@ function merged(){
   if(pending)list.push(pending);
   return list.filter(e=>e&&e.name);
 }
+const known=e=>e.adults!=null&&e.adults!==""&&!e.tbc;
 function render(){
   const all=merged();
-  const adults=all.reduce((s,e)=>s+(+e.adults||0),0),kids=all.reduce((s,e)=>s+(+e.kids||0),0);
-  const staying=all.filter(e=>e.stay==="yes").reduce((s,e)=>s+(+e.adults||0)+(+e.kids||0),0);
-  const unsure=all.filter(e=>e.stay==="maybe").length;
-  $("stats").innerHTML=`<div><b>${adults+kids}</b>people (${adults} adults, ${kids} children)</div><div><b>${staying}</b>staying over</div><div><b>${unsure}</b>${unsure===1?"household":"households"} not sure</div>`;
+  const counted=all.filter(known);
+  const adults=counted.reduce((s,e)=>s+(+e.adults||0),0),kids=counted.reduce((s,e)=>s+(+e.kids||0),0);
+  const stayH=all.filter(e=>e.stay==="yes").length;
+  $("stats").innerHTML=`<div class="stat"><b>${EXPECTED.adults+EXPECTED.kids}</b><span>expected (${EXPECTED.adults} adults, ${EXPECTED.kids} children)</span></div><div class="stat"><b>${all.length}</b><span>${all.length===1?"household has":"households have"} replied</span></div><div class="stat"><b>${stayH}</b><span>${stayH===1?"household":"households"} staying over</span></div>`;
   $("covered").innerHTML=CATS.map(c=>{
     const items=[];all.forEach(e=>(Array.isArray(e.bring)?e.bring:[]).forEach(b=>{if(b&&b.cat===c.k&&String(b.item||"").trim())items.push({item:b.item,who:e.name})}));
-    return `<div class="cat"><h3>${c.t}</h3><p class="hint">${c.h}</p>${items.length?`<ul>${items.map(i=>`<li>${esc(i.item)}<small>${esc(i.who||"Someone")}</small></li>`).join("")}</ul>`:`<p class="gap">Nobody yet</p>`}</div>`}).join("");
+    return `<div class="cat" style="--c:${c.c}"><h3>${c.t}</h3><p class="hint">${c.h}</p>${items.length?`<ul>${items.map(i=>`<li>${esc(i.item)}<small>${esc(i.who||"Someone")}</small></li>`).join("")}</ul>`:`<p class="gap">Nobody yet</p>`}</div>`}).join("");
+  const mine=all.some(e=>e.id===myId);
   $("guests").innerHTML=all.length?all.slice().sort((a,b)=>String(a.name).localeCompare(String(b.name))).map(e=>{
     const n=(+e.adults||0)+(+e.kids||0);
+    const who=known(e)?`${n} ${n===1?"person":"people"} · `:"";
     const bring=(Array.isArray(e.bring)?e.bring:[]).filter(b=>b&&String(b.item||"").trim()).map(b=>esc(b.item)).join(", ");
-    return `<li><span class="n">${esc(e.name)}</span><span class="s">${n} ${n===1?"person":"people"} · ${esc(STAY[e.stay]||"")}</span>${bring?`<span class="d">Bringing ${bring}</span>`:""}${e.notes?`<span class="d">Note: ${esc(e.notes)}</span>`:""}</li>`}).join(""):`<li class="empty">No one yet. Be the first.</li>`;
+    const fromWa=String(e.id).startsWith("wa-");
+    return `<li><span class="n">${esc(e.name)}${fromWa?'<span class="wa">from WhatsApp</span>':""}</span><span class="s">${who}${esc(STAY[e.stay]||"")}</span>${bring?`<span class="d">Bringing ${bring}</span>`:`<span class="d">Still deciding what to bring</span>`}${e.notes?`<span class="d">${esc(e.notes)}</span>`:""}${fromWa&&!mine?`<button type="button" class="me" data-id="${esc(e.id)}">This is us – add numbers or change</button>`:""}</li>`}).join(""):`<li class="empty">No one yet. Be the first.</li>`;
 }
+$("guests").onclick=e=>{
+  const b=e.target.closest(".me");if(!b)return;
+  const entry=merged().find(x=>x.id===b.dataset.id);if(!entry)return;
+  myId=entry.id;store.set("nye26-id",myId);
+  fillForm({...entry,adults:known(entry)?entry.adults:2,kids:known(entry)?entry.kids:0});
+  $("status").textContent="Check your numbers and dishes, then tap Update.";
+  $("form").scrollIntoView({behavior:"smooth",block:"start"});$("adults").focus({preventScroll:true});
+  render();
+};
 
 function b64utf8(s){const bin=atob(s.replace(/\s/g,""));return new TextDecoder().decode(Uint8Array.from(bin,c=>c.charCodeAt(0)))}
 async function load(first){
@@ -219,7 +280,7 @@ async function load(first){
   entries=list;
   const mine=entries.find(e=>e.id===myId);
   if(pending&&mine&&mine.at>=pending.at)pending=null;
-  if(first){const saved=pending||mine;if(saved)fillForm(saved)}
+  if(first){const saved=pending||mine;if(saved)fillForm({...saved,adults:known(saved)?saved.adults:2,kids:known(saved)?saved.kids:0})}
   render();
 }
 

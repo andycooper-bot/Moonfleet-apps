@@ -1,1 +1,45 @@
-[]
+[
+ {
+  "id": "wa-hatchetts",
+  "name": "Jon and Vicky Hatchett",
+  "adults": null,
+  "kids": null,
+  "tbc": true,
+  "stay": "yes",
+  "bring": [
+   {
+    "cat": "desserts",
+    "item": "Persian rice pudding (with pistachios)"
+   }
+  ],
+  "notes": "",
+  "at": 1796507000000
+ },
+ {
+  "id": "wa-rourkes",
+  "name": "Jenny Rourke and family",
+  "adults": null,
+  "kids": null,
+  "tbc": true,
+  "stay": "yes",
+  "bring": [
+   {
+    "cat": "desserts",
+    "item": "Vegan pudding"
+   }
+  ],
+  "notes": "Jenny and Erin are vegan. Happy to go home if beds are short, as they're closest.",
+  "at": 1796507000000
+ },
+ {
+  "id": "wa-geri",
+  "name": "Geri and family",
+  "adults": null,
+  "kids": null,
+  "tbc": true,
+  "stay": "yes",
+  "bring": [],
+  "notes": "",
+  "at": 1796507000000
+ }
+]
