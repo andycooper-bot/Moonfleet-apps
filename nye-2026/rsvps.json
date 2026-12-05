@@ -1,1 +1,17 @@
-[]
+[
+ {
+  "id": "test-claude",
+  "name": "Test entry",
+  "adults": 2,
+  "kids": 1,
+  "stay": "yes",
+  "bring": [
+   {
+    "cat": "desserts",
+    "item": "Test pavlova"
+   }
+  ],
+  "notes": "",
+  "at": 1796505600000
+ }
+]
