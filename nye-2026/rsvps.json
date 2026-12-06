@@ -32,17 +32,6 @@
   "at": 1796507000000
  },
  {
-  "id": "wa-geri",
-  "name": "Geri and family",
-  "adults": null,
-  "kids": null,
-  "tbc": true,
-  "stay": "yes",
-  "bring": [],
-  "notes": "",
-  "at": 1796507000000
- },
- {
   "id": "448f79c1-8892-41fe-bfc0-8339f2f24b66",
   "name": "Catherine and Family",
   "adults": 2,
@@ -51,5 +40,15 @@
   "bring": [],
   "notes": "",
   "at": 1796513307008
+ },
+ {
+  "id": "wa-geri",
+  "name": "Geri and family",
+  "adults": 2,
+  "kids": 2,
+  "stay": "yes",
+  "bring": [],
+  "notes": "",
+  "at": 1796544790278
  }
 ]
