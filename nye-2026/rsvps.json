@@ -47,8 +47,21 @@
   "adults": 2,
   "kids": 2,
   "stay": "yes",
-  "bring": [],
+  "bring": [
+   {
+    "cat": "canapes",
+    "item": "100 mini sausage rolls"
+   },
+   {
+    "cat": "starters",
+    "item": "Dips - Hummus (vegan), tzatziki (vegetarian), baba ganoush (vegan)"
+   },
+   {
+    "cat": "starters",
+    "item": "Falafel (vegan)"
+   }
+  ],
   "notes": "",
-  "at": 1796544790278
+  "at": 1796560573802
  }
 ]
