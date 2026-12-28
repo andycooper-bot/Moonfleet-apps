@@ -42,29 +42,6 @@
   "at": 1796513307008
  },
  {
-  "id": "wa-geri",
-  "name": "Geri and family",
-  "adults": 2,
-  "kids": 2,
-  "stay": "yes",
-  "bring": [
-   {
-    "cat": "canapes",
-    "item": "100 mini sausage rolls"
-   },
-   {
-    "cat": "starters",
-    "item": "Dips - Hummus (vegan), tzatziki (vegetarian), baba ganoush (vegan)"
-   },
-   {
-    "cat": "starters",
-    "item": "Falafel (vegan)"
-   }
-  ],
-  "notes": "",
-  "at": 1796560573802
- },
- {
   "id": "wa-chudziak",
   "name": "Chris Chudziak",
   "adults": null,
@@ -104,5 +81,32 @@
   ],
   "notes": "",
   "at": 1798457345973
+ },
+ {
+  "id": "wa-geri",
+  "name": "Geri and family",
+  "adults": 2,
+  "kids": 2,
+  "stay": "yes",
+  "bring": [
+   {
+    "cat": "canapes",
+    "item": "100 mini sausage rolls"
+   },
+   {
+    "cat": "starters",
+    "item": "Dips - Hummus (vegan), tzatziki (vegetarian), baba ganoush (vegan)"
+   },
+   {
+    "cat": "starters",
+    "item": "Falafel (vegan)"
+   },
+   {
+    "cat": "drinks",
+    "item": "Mini keg of Chiltern Brewery Pale Ale"
+   }
+  ],
+  "notes": "",
+  "at": 1798473772381
  }
 ]
