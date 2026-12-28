@@ -166,6 +166,7 @@ button{font:600 15px Inter,system-ui,sans-serif;min-height:44px;border-radius:10
       <li><b>Squash and chickpea tagine</b><span>Vegetarian and vegan</span></li>
       <li><b>Jewelled rice, plain rice and flatbreads</b><span>With pomegranate, pistachios and herbs</span></li>
       <li><b>A tray of sausages</b><span>For the kids, and anyone else</span></li>
+      <li><b>Drinks and fizz</b><span>All sorted, including bubbles for midnight</span></li>
       <li><b>After midnight: sausage sandwiches</b><span>Veggie sausages too</span></li>
     </ul>
   </div>
@@ -178,6 +179,7 @@ const HOOK="https://hooks.zapier.com/hooks/catch/12032342/UTsMYouhcrDfLve6/";
 const DATA_API="https://api.github.com/repos/andycooper-bot/Moonfleet-apps/contents/nye-2026/rsvps.json?ref=main";
 const DATA_RAW="https://raw.githubusercontent.com/andycooper-bot/Moonfleet-apps/main/nye-2026/rsvps.json";
 const EXPECTED={adults:12,kids:14};
+const HOST=[{cat:"drinks",item:"Drinks and fizz",who:"Rachel and Andy"}];
 const CATS=[
  {k:"canapes",t:"Canapés and nibbles",h:"Something to hand round with drinks",c:"#e9c46a"},
  {k:"starters",t:"Starters and mezze",h:"Hummus, dips, falafel, olives",c:"#ff6fa3"},
@@ -254,7 +256,7 @@ function render(){
   const stayH=all.filter(e=>e.stay==="yes").length;
   $("stats").innerHTML=`<div class="stat"><b>${EXPECTED.adults+EXPECTED.kids}</b><span>expected (${EXPECTED.adults} adults, ${EXPECTED.kids} children)</span></div><div class="stat"><b>${all.length}</b><span>${all.length===1?"household has":"households have"} replied</span></div><div class="stat"><b>${stayH}</b><span>${stayH===1?"household":"households"} staying over</span></div>`;
   $("covered").innerHTML=CATS.map(c=>{
-    const items=[];all.forEach(e=>(Array.isArray(e.bring)?e.bring:[]).forEach(b=>{if(b&&b.cat===c.k&&String(b.item||"").trim())items.push({item:b.item,who:e.name})}));
+    const items=HOST.filter(h=>h.cat===c.k).map(h=>({item:h.item,who:h.who}));all.forEach(e=>(Array.isArray(e.bring)?e.bring:[]).forEach(b=>{if(b&&b.cat===c.k&&String(b.item||"").trim())items.push({item:b.item,who:e.name})}));
     return `<div class="cat" style="--c:${c.c}"><h3>${c.t}</h3><p class="hint">${c.h}</p>${items.length?`<ul>${items.map(i=>`<li>${esc(i.item)}<small>${esc(i.who||"Someone")}</small></li>`).join("")}</ul>`:`<p class="gap">Nobody yet</p>`}</div>`}).join("");
   const mine=all.some(e=>e.id===myId);
   $("guests").innerHTML=all.length?all.slice().sort((a,b)=>String(a.name).localeCompare(String(b.name))).map(e=>{

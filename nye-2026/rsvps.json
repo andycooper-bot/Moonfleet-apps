@@ -2,9 +2,8 @@
  {
   "id": "wa-hatchetts",
   "name": "Jon and Vicky Hatchett",
-  "adults": null,
-  "kids": null,
-  "tbc": true,
+  "adults": 2,
+  "kids": 3,
   "stay": "yes",
   "bring": [
    {
@@ -13,14 +12,13 @@
    }
   ],
   "notes": "",
-  "at": 1796507000000
+  "at": 1798485164135
  },
  {
   "id": "wa-rourkes",
-  "name": "Jenny Rourke and family",
-  "adults": null,
-  "kids": null,
-  "tbc": true,
+  "name": "Ian and Jenny",
+  "adults": 2,
+  "kids": 2,
   "stay": "yes",
   "bring": [
    {
@@ -29,28 +27,7 @@
    }
   ],
   "notes": "Jenny and Erin are vegan. Happy to go home if beds are short, as they're closest.",
-  "at": 1796507000000
- },
- {
-  "id": "448f79c1-8892-41fe-bfc0-8339f2f24b66",
-  "name": "Catherine and Family",
-  "adults": 2,
-  "kids": 4,
-  "stay": "yes",
-  "bring": [],
-  "notes": "",
-  "at": 1796513307008
- },
- {
-  "id": "wa-chudziak",
-  "name": "Chris Chudziak",
-  "adults": null,
-  "kids": null,
-  "tbc": true,
-  "stay": "maybe",
-  "bring": [],
-  "notes": "Food ideas to follow",
-  "at": 1796593699696
+  "at": 1798485164135
  },
  {
   "id": "f9bb7f00-6003-401d-8b26-f07d006897aa",
