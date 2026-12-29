@@ -19,21 +19,6 @@
   "at": 1798485344412
  },
  {
-  "id": "wa-rourkes",
-  "name": "Ian and Jenny",
-  "adults": 2,
-  "kids": 2,
-  "stay": "yes",
-  "bring": [
-   {
-    "cat": "desserts",
-    "item": "Vegan pudding"
-   }
-  ],
-  "notes": "Jenny and Erin are vegan. Happy to go home if beds are short, as they're closest.",
-  "at": 1798485164135
- },
- {
   "id": "f9bb7f00-6003-401d-8b26-f07d006897aa",
   "name": "Gemma & James",
   "adults": 2,
@@ -89,5 +74,24 @@
   ],
   "notes": "",
   "at": 1798473778766
+ },
+ {
+  "id": "wa-rourkes",
+  "name": "Ian and Jenny",
+  "adults": 2,
+  "kids": 2,
+  "stay": "no",
+  "bring": [
+   {
+    "cat": "desserts",
+    "item": "Vegan pudding"
+   },
+   {
+    "cat": "salads",
+    "item": "Vegan flatbread"
+   }
+  ],
+  "notes": "Jenny and Erin are vegan. Going to head home after midnight now as Ian on call on NYD",
+  "at": 1798535369982
  }
 ]
