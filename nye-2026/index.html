@@ -129,7 +129,28 @@ button{font:600 15px Inter,system-ui,sans-serif;min-height:44px;border-radius:10
   <p class="sub">Check for gaps before you choose. Pink means nobody has signed up yet. New entries can take a minute to appear.</p>
   <div class="stats" id="stats"></div>
   <div class="covered" id="covered"></div>
-  <p class="note"><b>Sleeping:</b> there's room for everyone to stay. Kids may need to bring roll mats, and some can sleep in the garden room.</p>
+</div></section>
+
+<style>
+.rooms{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px}
+.room{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;border-top:3px solid var(--c,var(--gold))}
+.room h3{font-size:19px;margin:0 0 2px}
+.room .where{color:var(--gold2);font-size:14px;margin:0 0 8px}
+.room p{margin:0 0 6px;font-size:15px}
+.room .bring{display:block;margin:0;font-size:14px;color:var(--soft)}
+.room .bring b{color:var(--ink);font-weight:600}
+</style>
+<section class="band" style="padding-top:0" id="rooms"><div class="wrap">
+  <h2>Where everyone's sleeping</h2>
+  <p class="sub">Rachel's human Tetris results 🧩</p>
+  <div class="rooms">
+    <div class="room" style="--c:#ff6fa3"><h3>Girls</h3><p class="where">The gym outside (it's heated!)</p><p>The bathroom is through the back door, which we'll leave unlocked overnight. The garden gate will be locked.</p></div>
+    <div class="room" style="--c:#cfd8ff"><h3>Boys</h3><p class="where">Arthur's room and the lounge</p><p>Floor space in both.</p></div>
+    <div class="room" style="--c:#e9c46a"><h3>Chris and Cath</h3><p class="where">Spare room, double bed</p><span class="bring"><b>Please bring:</b> a double duvet, 2 mats and 4 sleeping bags for the kids (we have 2 mats)</span></div>
+    <div class="room" style="--c:#8be0c0"><h3>Ben and Geri</h3><p class="where">Emily's room, single bed and duvet for one adult</p><p>We have a single mattress and pillow that fit in there too.</p><span class="bring"><b>Please bring:</b> a single duvet for the other adult, 2 mats and 2 sleeping bags for the kids</span></div>
+    <div class="room" style="--c:#b79cff"><h3>Jon and Vicky</h3><p class="where">The study, big airbed with duvet and pillows</p><span class="bring"><b>Please bring:</b> 3 mats and 3 sleeping bags for the kids</span></div>
+  </div>
+  <p class="note"><b>Everyone:</b> please bring pillows for the kids. We have a few camping pillows if you forget.</p>
 </div></section>
 
 <style>
