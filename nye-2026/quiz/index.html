@@ -38,11 +38,11 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-o
 <header class="top">
   <div class="brand foil">NYE Quiz 2026</div>
   <nav class="tabs" id="tabs" aria-label="Rounds"></nav>
-  <button class="scoreBtn" id="scoreToggle" aria-expanded="false" aria-controls="scores">Scores</button>
+  <button class="scoreBtn" id="scoreToggle">Teams and scores</button>
 </header>
 
 <style>
-.stage{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:clamp(12px,2vw,28px) max(4vw,14px);text-align:center;gap:14px}
+.stage{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;align-items:center;justify-content:safe center;padding:clamp(12px,2vw,28px) max(4vw,14px);text-align:center;gap:14px}
 .kicker{color:var(--gold2);font-weight:600;letter-spacing:.02em}
 .q{font:600 clamp(28px,4.4vw,56px)/1.15 "Playfair Display",Georgia,serif;max-width:1100px}
 .big{font-size:clamp(60px,11vw,150px);line-height:1.1}
@@ -79,29 +79,29 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-o
 <div class="bar">
   <button id="prev" aria-label="Previous">◀ Back</button>
   <span class="pos" id="pos"></span>
-  <button id="blur" hidden>Less blur</button>
+  <button id="rot" hidden>Rotate to north</button><button id="clue" hidden>Show clue</button><button id="blur" hidden>Less blur</button>
   <button class="reveal" id="reveal">Reveal answer</button>
   <button id="next" aria-label="Next">Next ▶</button>
-  <div class="keys">Keys: ← → move · Space reveals · B removes blur · S scores</div>
+  <div class="keys">Keys: ← → move · Space reveals · R rotates · C clue · B less blur · S teams and scores</div>
 </div>
 
 <style>
-.scores{position:fixed;inset:0 0 0 auto;width:min(420px,100%);background:#100b26;border-left:1px solid var(--line);padding:18px;transform:translateX(100%);transition:transform .3s ease;overflow:auto;z-index:5;box-shadow:-20px 0 50px rgba(0,0,0,.5)}
-.scores.open{transform:none}
-.scores h2{font-size:30px;margin-bottom:12px}
-.team{display:grid;grid-template-columns:minmax(0,1fr) 44px 64px 44px;gap:8px;align-items:center;margin-bottom:10px}
-.team input{font:600 17px Inter;padding:9px 10px;border-radius:10px;border:1px solid var(--line);background:#0e0a26;color:var(--ink);width:100%}
-.team .pts{font:800 30px "Playfair Display",Georgia,serif;text-align:center;color:var(--gold2)}
-.team button{padding:0;font-size:22px}
-.scores .row2{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
-.lead{margin:14px 0 0;color:var(--soft);font-size:15px}
+.tbl{width:min(1000px,100%);border-collapse:collapse;font-size:clamp(16px,1.8vw,22px)}
+.tbl th,.tbl td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:center}
+.tbl th:first-child,.tbl td:first-child{text-align:left}
+.tbl input{width:74px;font:600 20px Inter;padding:6px;border-radius:10px;border:1px solid var(--line);background:#0e0a26;color:var(--ink);text-align:center}
+.tbl .tot{font:800 clamp(24px,3vw,36px) "Playfair Display",Georgia,serif;color:var(--gold2)}
+.tbl tr.first td{color:var(--gold2)}
+.teamEd{display:grid;gap:10px;width:min(560px,100%)}
+.teamEd div{display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:8px}
+.teamEd input{font:600 22px Inter;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:#0e0a26;color:var(--ink)}
+.rowb{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.title.small h2{font-size:clamp(30px,4vw,52px)}.title.small .script{font-size:clamp(26px,3.4vw,40px)}.title.small p{margin:6px 0 0}
+.podium{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.podium div{border:1px solid var(--line);border-radius:16px;padding:12px 18px;background:rgba(21,16,51,.8);min-width:150px}
+.podium b{display:block;font:800 clamp(30px,4vw,48px) "Playfair Display",Georgia,serif;color:var(--gold2)}
+@media(max-width:600px){.tbl input{width:56px}.tbl th,.tbl td{padding:6px 4px}}
 </style>
-<aside class="scores" id="scores" aria-label="Scoreboard">
-  <h2 class="foil">Scoreboard</h2>
-  <div id="teams"></div>
-  <div class="row2"><button id="addTeam">+ Add team</button><button id="resetScores">Reset scores</button><button id="closeScores">Close</button></div>
-  <p class="lead" id="lead"></p>
-</aside>
 
 <script>
 {
@@ -111,13 +111,13 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 
-const shapeQ=(name,ans,hint,flip)=>({type:"shape",name,ans,hint,flip});
+const shapeQ=(name,clue,angle)=>({type:"shape",name,ans:name,clue,angle});
 const ROUNDS=[
- {id:"shapes",title:"Country shapes",kicker:"Round 1",intro:"Name the country from its outline. One point each. No neighbours, no labels, no mercy.",
-  qs:[shapeQ("Norway","Norway"),shapeQ("Vietnam","Vietnam"),shapeQ("Croatia","Croatia","Popular for holidays"),shapeQ("Turkey","Turkey","Spans two continents"),
-      shapeQ("Iceland","Iceland"),shapeQ("Peru","Peru","South America"),shapeQ("Nepal","Nepal","Home of the world's highest mountain"),shapeQ("Cambodia","Cambodia","South-east Asia"),
-      shapeQ("Bolivia","Bolivia","Landlocked, South America"),shapeQ("Botswana","Botswana","Southern Africa"),shapeQ("Laos","Laos","Landlocked, south-east Asia"),shapeQ("Kyrgyzstan","Kyrgyzstan","Central Asia – good luck spelling it"),
-      shapeQ("Japan","Japan (upside down!)","Bonus: it's been flipped",true)]},
+ {id:"shapes",title:"Country shapes",kicker:"Round 1",intro:"Name the country from its outline. It starts at a random angle with no clue. 3 points as it is, 2 once it's rotated to north, 1 once the clue's shown.",
+  qs:[shapeQ("Norway","Scandinavia",135),shapeQ("Vietnam","South-east Asia, very long coastline",210),shapeQ("Croatia","Popular for holidays on the Adriatic",95),shapeQ("Turkey","Spans two continents",160),
+      shapeQ("Iceland","An island in the North Atlantic",250),shapeQ("Peru","South America, Pacific coast",300),shapeQ("Nepal","Home of the world's highest mountain",120),shapeQ("Cambodia","South-east Asia, home of Angkor Wat",200),
+      shapeQ("Bolivia","Landlocked, South America",75),shapeQ("Botswana","Southern Africa, home of the Okavango Delta",330),shapeQ("Laos","Landlocked, south-east Asia",180),shapeQ("Kyrgyzstan","Central Asia – good luck spelling it",230),
+      shapeQ("Japan","An island nation in East Asia",145)]},
  {id:"review",title:"2026 in review",kicker:"Round 2",intro:"How much of 2026 do you actually remember? Multiple choice, one point each.",
   qs:[
    {type:"mc",q:"Spain won the World Cup. Who did they beat in the semi-final?",o:["England","France","Portugal","Brazil"],a:1,note:"2–0 in Dallas, before beating Argentina 1–0 in the final"},
@@ -131,8 +131,8 @@ const ROUNDS=[
    {type:"mc",q:"Who won the women's singles at Wimbledon 2026?",o:["Iga Świątek","Linda Nosková","Karolína Muchová","Mirra Andreeva"],a:1,note:"She beat fellow Czech Karolína Muchová in the final"},
    {type:"mc",q:"Wham!'s Last Christmas was Christmas Number 1 again. How many times has it now done it?",o:["Once","Twice","Three times","Four times"],a:2,note:"The first recording ever to do it three times"},
    {type:"mc",q:"Collins' word of the year 2026 was 'mogging'. What does it mean?",o:["Stealing someone's cat","Outshining someone","Moping in the fog","Running in the mud"],a:1,note:"Kids – you may now explain it to your parents"}]},
- {id:"vocals",title:"Vocals countdown",kicker:"Round 3",intro:"We play the start of a song. Write down how many seconds until the singing starts. Closest team gets the point.",
-  qs:[["U2","Where the Streets Have No Name"],["Queen","Bohemian Rhapsody"],["The Verve","Bitter Sweet Symphony"],["Bon Jovi","Livin' on a Prayer"],["Guns N' Roses","Sweet Child O' Mine"],["Sabrina Carpenter","Espresso"],["Oasis","Don't Look Back in Anger"],["The Stone Roses","I Wanna Be Adored"],["The Killers","Mr. Brightside"],["Coldplay","Clocks"],["Oasis","Wonderwall"],["Blur","Song 2"]].map(([artist,song],i)=>({type:"vocal",artist,song,key:"v"+i}))},
+ {id:"vocals",title:"Vocals countdown",kicker:"Round 3",intro:"We play the start of a song. Each team writes down how many seconds until the singing starts. Closest team gets the point.",
+  qs:[["Fleetwood Mac","Dreams",12],["Tears for Fears","Everybody Wants to Rule the World",29],["Spice Girls","Wannabe",4],["Toto","Africa",31],["Kings of Leon","Sex on Fire",25],["The Police","Every Breath You Take",15],["Mark Ronson ft. Bruno Mars","Uptown Funk",17],["Bryan Adams","Summer of '69",5],["Coldplay","Viva La Vida",13],["Bruce Springsteen","Born to Run",14],["Ed Sheeran","Shape of You",10],["Snow Patrol","Chasing Cars",7]].map(([artist,song,secs])=>({type:"vocal",artist,song,secs}))},
  {id:"landmarks",title:"Blurred London",kicker:"Round 4",intro:"A London landmark, very blurry. It gets sharper each time. 3 points if you get it at the blurriest, 2, then 1.",
   qs:LANDMARKS.map((l,i)=>({type:"landmark",i,ans:l.name}))},
  {id:"terrible",title:"Terrible descriptions",kicker:"Round 5",intro:"Claude has described some films, TV shows and songs. Badly. Name them.",
@@ -153,60 +153,104 @@ const ROUNDS=[
   qs:[{type:"text",q:"Geri brought 100 mini sausage rolls. How many are left right now?",ans:"Go and count them!"},{type:"text",q:"How many seconds until midnight, right now?",ans:"Check the clock!"}]}
 ];
 
-let state=store.get("nyequiz-pos",{r:0,i:-1}),revealed=false,blurLevel=0;
+const TEAMKEY="nyequiz-teams2",SCOREKEY="nyequiz-scores2";
+let teams=store.get(TEAMKEY,["Team 1","Team 2","Team 3","Team 4"]);
+let scores=store.get(SCOREKEY,{});
+let state=store.get("nyequiz-pos2",{r:-1,i:0}),revealed=false,blurLevel=0,rotated=false,clued=false,view=null;
 const BLUR=[34,20,10,0];
+const sc=(r,t)=>{const v=scores[ROUNDS[r].id]?.[t];return v===undefined||v===""?"":v};
+const SCORED=()=>ROUNDS.filter(R=>R.id!=="tie");
+const total=t=>SCORED().reduce((s,R)=>s+(+(scores[R.id]?.[t])||0),0);
 
 function tabs(){
-  $("tabs").innerHTML=ROUNDS.map((r,k)=>`<button data-r="${k}" aria-current="${k===state.r}">${esc(r.kicker)}: ${esc(r.title)}</button>`).join("");
+  $("tabs").innerHTML=`<button data-r="-1" aria-current="${state.r===-1}">Teams</button>`+ROUNDS.map((r,k)=>`<button data-r="${k}" aria-current="${k===state.r}">${esc(r.kicker)}: ${esc(r.title)}</button>`).join("")+`<button data-r="99" aria-current="${state.r===99}">Final scores</button>`;
 }
-$("tabs").onclick=e=>{const b=e.target.closest("button");if(!b)return;state={r:+b.dataset.r,i:-1};go()};
+$("tabs").onclick=e=>{const b=e.target.closest("button");if(!b)return;const r=+b.dataset.r;state={r,i:-1};go()};
 
-function shapeSVG(name,flip){return `<svg viewBox="0 0 400 400" class="shape" role="img" aria-label="Country outline"><g ${flip?'transform="rotate(180 200 200)"':""}><path d="${SHAPES[name]}"/></g></svg>`}
+function shapeSVG(q){const a=rotated?0:q.angle;return `<svg viewBox="0 0 400 400" class="shape" role="img" aria-label="Country outline"><g transform="rotate(${a} 200 200)" style="transition:transform .6s"><path d="${SHAPES[q.name]}"/></g></svg>`}
 function lmSVG(i){return `<svg viewBox="0 0 400 300" class="lm" id="lmsvg" role="img" aria-label="Blurred landmark" style="filter:blur(${BLUR[blurLevel]}px)">${LANDMARKS[i].svg}</svg>`}
 
+function teamsScreen(){
+  $("stage").innerHTML=`<div class="title"><div class="script">Before we start</div><h2 class="foil">Teams</h2><p>Type in the team names. You can change them at any time.</p></div>
+  <div class="teamEd" id="teamEd">${teams.map((t,k)=>`<div><input value="${esc(t)}" data-k="${k}" aria-label="Team ${k+1} name" placeholder="Team name"><button data-del="${k}" aria-label="Remove team">✕</button></div>`).join("")}</div>
+  <div class="rowb"><button id="addTeam">+ Add team</button><button id="startQuiz" class="reveal">Start the quiz ▶</button></div>`;
+  $("teamEd").oninput=e=>{if(e.target.matches("input")){teams[+e.target.dataset.k]=e.target.value;store.set(TEAMKEY,teams);tabs()}};
+  $("teamEd").onclick=e=>{const b=e.target.closest("[data-del]");if(!b||teams.length<=1)return;teams.splice(+b.dataset.del,1);store.set(TEAMKEY,teams);teamsScreen()};
+  $("addTeam").onclick=()=>{teams.push("Team "+(teams.length+1));store.set(TEAMKEY,teams);teamsScreen();const ins=$("teamEd").querySelectorAll("input");ins[ins.length-1].select()};
+  $("startQuiz").onclick=()=>{state={r:0,i:-1};go()};
+}
+function table(upTo,editR){
+  const order=teams.map((t,k)=>k);
+  const best=Math.max(...order.map(total));
+  return `<table class="tbl"><thead><tr><th>Team</th>${SCORED().slice(0,upTo+1).map((R,k)=>`<th>${k===editR?"<b>":""}${esc(R.kicker.replace("Round ","R"))}${k===editR?"</b>":""}</th>`).join("")}<th>Total</th></tr></thead><tbody>${order.map(t=>`<tr class="${total(t)===best&&best>0?"first":""}"><td>${esc(teams[t]||"Team "+(t+1))}</td>${SCORED().slice(0,upTo+1).map((R,k)=>`<td>${k===editR?`<input inputmode="decimal" data-t="${t}" value="${esc(sc(k,t))}" aria-label="${esc(teams[t])} score for ${esc(R.title)}">`:esc(sc(k,t)||"–")}</td>`).join("")}<td class="tot" data-tot="${t}">${total(t)}</td></tr>`).join("")}</tbody></table>`;
+}
+function bindScores(r){
+  $("stage").querySelectorAll("input[data-t]").forEach(inp=>inp.oninput=()=>{
+    const id=ROUNDS[r].id;scores[id]=scores[id]||{};scores[id][inp.dataset.t]=inp.value.trim();store.set(SCOREKEY,scores);
+    const best=Math.max(...teams.map((_,k)=>total(k)));
+    $("stage").querySelectorAll("[data-tot]").forEach(td=>{const t=+td.dataset.tot;td.textContent=total(t);td.parentElement.className=total(t)===best&&best>0?"first":""});
+  });
+}
+function roundEnd(r){
+  const R=ROUNDS[r];
+  $("stage").innerHTML=`<div class="title small"><div class="script">End of ${esc(R.kicker)}</div><h2 class="foil">Scores for ${esc(R.title)}</h2><p>Type in each team's points for this round. The totals add up automatically.</p></div>${table(r,r)}`;
+  bindScores(r);
+}
+function finalScreen(){
+  const ranked=teams.map((t,k)=>({t,k,p:total(k)})).sort((a,b)=>b.p-a.p);
+  const last=SCORED()[SCORED().length-1].id,done=teams.some((_,k)=>(scores[last]?.[k]??"")!=="");
+  $("stage").innerHTML=`<div class="title small"><div class="script">${done?"And the winner is…":"Scores so far"}</div><h2 class="foil">${done?esc(ranked[0]?.t||""):"Leaderboard"}</h2></div><div class="podium">${ranked.map((x,i)=>`<div>${["🥇","🥈","🥉"][i]||""} ${esc(x.t)}<b>${x.p}</b></div>`).join("")}</div>${table(SCORED().length-1,-1)}`;
+}
+
+function controls(q){
+  $("rot").hidden=!(q&&q.type==="shape")||rotated;$("clue").hidden=!(q&&q.type==="shape")||clued;
+  $("blur").hidden=!(q&&q.type==="landmark")||blurLevel>=3;
+}
 function render(){
+  $("reveal").hidden=false;controls(null);
+  if(state.r===-1){teamsScreen();$("reveal").hidden=true;$("pos").textContent="Set up";return}
+  if(state.r===99){finalScreen();$("reveal").hidden=true;$("pos").textContent="Final";return}
   const R=ROUNDS[state.r];
-  $("blur").hidden=true;$("reveal").hidden=false;
   if(state.i<0){
     $("stage").innerHTML=`<div class="title"><div class="script">${esc(R.kicker)}</div><h2 class="foil">${esc(R.title)}</h2><p>${esc(R.intro)}</p></div>`;
     $("reveal").hidden=true;$("pos").textContent=`${R.qs.length} questions`;return;
   }
+  if(state.i>=R.qs.length){if(R.id==="tie"){state={r:99,i:0};return go()}roundEnd(state.r);$("reveal").hidden=true;$("pos").textContent="Scores";return}
   const q=R.qs[state.i];const n=state.i+1;
   $("pos").textContent=`${n} / ${R.qs.length}`;
-  let body="",ans="";
-  if(q.type==="shape"){body=`<div class="q">Which country is this?</div><div class="pic">${shapeSVG(q.name,q.flip)}</div>${q.hint?`<div class="host">${esc(q.hint)}</div>`:""}`;ans=q.ans}
-  if(q.type==="mc"){body=`<div class="q">${esc(q.q)}</div><div class="opts">${q.o.map((o,k)=>`<div class="opt${revealed&&k===q.a?" right":""}"><b>${"ABCD"[k]}</b>${esc(o)}</div>`).join("")}</div>`;ans=`${"ABCD"[q.a]}: ${q.o[q.a]}`;if(q.note)ans=`${esc(ans)}<small>${esc(q.note)}</small>`,q._html=true}
-  if(q.type==="vocal"){const t=store.get("nyequiz-"+q.key,"");body=`<div class="q">How many seconds until the vocals start?</div><div class="big foil">${n}</div><div class="host">Host: play <b>${esc(q.song)}</b> by ${esc(q.artist)} from the start and stop when the singing starts.<br><span class="timeIn">Seconds: <input id="vt" inputmode="decimal" value="${esc(t)}" aria-label="Seconds until vocals"></span></div>`;ans=t?`${esc(q.song)} – ${esc(q.artist)}<small>Vocals start at ${esc(t)} seconds</small>`:`${esc(q.song)} – ${esc(q.artist)}<small>Time it on the night and type the seconds in the box</small>`;q._html=true}
-  if(q.type==="landmark"){body=`<div class="q">Which London landmark?</div><div class="pic">${lmSVG(q.i)}</div><div class="host">${["3 points","2 points","1 point","Fully revealed"][blurLevel]}</div>`;ans=q.ans;$("blur").hidden=blurLevel>=3}
+  let body="",ans="",html=false;
+  if(q.type==="shape"){body=`<div class="q">Which country is this?</div><div class="pic">${shapeSVG(q)}</div><div class="host" id="hostline">${clued?"Clue: "+esc(q.clue):rotated?"Rotated to north – 2 points":"3 points"}</div>`;ans=q.ans}
+  if(q.type==="mc"){body=`<div class="q">${esc(q.q)}</div><div class="opts">${q.o.map((o,k)=>`<div class="opt${revealed&&k===q.a?" right":""}"><b>${"ABCD"[k]}</b>${esc(o)}</div>`).join("")}</div>`;ans=`${esc("ABCD"[q.a]+": "+q.o[q.a])}${q.note?`<small>${esc(q.note)}</small>`:""}`;html=true}
+  if(q.type==="vocal"){body=`<div class="q">How many seconds until the vocals start?</div><div class="big foil">${n}</div><div class="host">Play <b>${esc(q.song)}</b> by ${esc(q.artist)} from the very start. Stop as soon as the singing starts.</div>`;ans=`${q.secs} seconds<small>${esc(q.song)} – ${esc(q.artist)}. Timings are for the album version and can be a second out either way.</small>`;html=true}
+  if(q.type==="landmark"){body=`<div class="q">Which London landmark?</div><div class="pic">${lmSVG(q.i)}</div><div class="host" id="hostline">${["3 points","2 points","1 point","Fully revealed"][blurLevel]}</div>`;ans=q.ans}
   if(q.type==="text"){body=`<div class="q">${esc(q.q)}</div>`;ans=q.ans}
   if(q.type==="emoji"){body=`<div class="q">Name the film or song</div><div class="emoji" aria-label="Emoji clue">${esc(q.e)}</div>`;ans=q.ans}
-  $("stage").innerHTML=`<div class="kicker">${esc(R.kicker)} · ${esc(R.title)} · Question ${n}</div>${body}<div class="answer${revealed?"":" hidden"}" id="ans">${q._html?ans:esc(ans)}</div>`;
+  $("stage").innerHTML=`<div class="kicker">${esc(R.kicker)} · ${esc(R.title)} · Question ${n}</div>${body}<div class="answer${revealed?"":" hidden"}" id="ans">${html?ans:esc(ans)}</div>`;
   $("reveal").textContent=revealed?"Hide answer":"Reveal answer";
-  const vt=$("vt");if(vt)vt.oninput=()=>store.set("nyequiz-"+q.key,vt.value.trim());
+  controls(q);
 }
-function go(){revealed=false;blurLevel=0;store.set("nyequiz-pos",state);tabs();render();const t=document.querySelector(`.tabs button[data-r="${state.r}"]`);if(t)t.scrollIntoView({block:"nearest",inline:"center"})}
-function next(){const R=ROUNDS[state.r];if(state.i<R.qs.length-1)state.i++;else if(state.r<ROUNDS.length-1)state={r:state.r+1,i:-1};go()}
-function prev(){if(state.i>-1)state.i--;else if(state.r>0)state={r:state.r-1,i:ROUNDS[state.r-1].qs.length-1};go()}
-function reveal(){if(state.i<0)return;revealed=!revealed;if(revealed&&ROUNDS[state.r].qs[state.i].type==="landmark")blurLevel=3;render()}
-function unblur(){if(blurLevel<3){blurLevel++;const s=$("lmsvg");if(s){s.style.filter=`blur(${BLUR[blurLevel]}px)`;$("blur").hidden=blurLevel>=3;document.querySelector(".host").textContent=["3 points","2 points","1 point","Fully revealed"][blurLevel]}}}
-$("next").onclick=next;$("prev").onclick=prev;$("reveal").onclick=reveal;$("blur").onclick=unblur;
-document.addEventListener("keydown",e=>{if(e.target.tagName==="INPUT")return;if(e.key==="ArrowRight")next();else if(e.key==="ArrowLeft")prev();else if(e.key===" "){e.preventDefault();reveal()}else if(e.key==="b"||e.key==="B")unblur();else if(e.key==="s"||e.key==="S")toggleScores()});
-
-// scoreboard
-let teams=store.get("nyequiz-teams",[{n:"Team 1",p:0},{n:"Team 2",p:0},{n:"Team 3",p:0},{n:"Team 4",p:0}]);
-function saveTeams(){store.set("nyequiz-teams",teams);lead()}
-function drawTeams(){
-  $("teams").innerHTML=teams.map((t,k)=>`<div class="team"><input value="${esc(t.n)}" data-k="${k}" aria-label="Team name"><button data-k="${k}" data-d="-1" aria-label="Minus one">−</button><div class="pts">${t.p}</div><button data-k="${k}" data-d="1" aria-label="Plus one">+</button></div>`).join("");lead();
+function go(){revealed=false;blurLevel=0;rotated=false;clued=false;store.set("nyequiz-pos2",state);tabs();render();const t=document.querySelector(`.tabs button[aria-current="true"]`);if(t)t.scrollIntoView({block:"nearest",inline:"center"})}
+function next(){
+  if(state.r===-1){state={r:0,i:-1};return go()}
+  if(state.r===99)return;
+  const R=ROUNDS[state.r];
+  if(state.i<R.qs.length)state.i++;else if(state.r<ROUNDS.length-1)state={r:state.r+1,i:-1};else state={r:99,i:0};go();
 }
-function lead(){const top=Math.max(...teams.map(t=>t.p));const l=teams.filter(t=>t.p===top);$("lead").textContent=top>0?`In the lead: ${l.map(t=>t.n).join(" and ")} on ${top}`:"No points yet"}
-$("teams").oninput=e=>{if(e.target.matches("input")){teams[+e.target.dataset.k].n=e.target.value;saveTeams()}};
-$("teams").onclick=e=>{const b=e.target.closest("button");if(!b)return;const t=teams[+b.dataset.k];t.p=Math.max(0,t.p+ +b.dataset.d);saveTeams();drawTeams()};
-$("addTeam").onclick=()=>{teams.push({n:"Team "+(teams.length+1),p:0});saveTeams();drawTeams()};
-$("resetScores").onclick=()=>{if(teams.every(t=>t.p===0))return;$("resetScores").textContent==="Tap again to reset"?(teams.forEach(t=>t.p=0),saveTeams(),drawTeams(),$("resetScores").textContent="Reset scores"):($("resetScores").textContent="Tap again to reset",setTimeout(()=>$("resetScores").textContent="Reset scores",3000))};
-function toggleScores(){const o=$("scores").classList.toggle("open");$("scoreToggle").setAttribute("aria-expanded",String(o))}
-$("scoreToggle").onclick=toggleScores;$("closeScores").onclick=toggleScores;
+function prev(){
+  if(state.r===99){state={r:ROUNDS.length-1,i:ROUNDS[ROUNDS.length-1].qs.length};return go()}
+  if(state.r===-1)return;
+  if(state.i>-1)state.i--;else if(state.r>0)state={r:state.r-1,i:ROUNDS[state.r-1].qs.length};else state={r:-1,i:0};go();
+}
+const cur=()=>state.r>=0&&state.r<ROUNDS.length?ROUNDS[state.r].qs[state.i]:null;
+function reveal(){const q=cur();if(!q)return;revealed=!revealed;if(revealed&&q.type==="landmark")blurLevel=3;if(revealed&&q.type==="shape")rotated=true;render()}
+function unblur(){const q=cur();if(!q||q.type!=="landmark"||blurLevel>=3)return;blurLevel++;const s=$("lmsvg");if(s)s.style.filter=`blur(${BLUR[blurLevel]}px)`;$("hostline").textContent=["3 points","2 points","1 point","Fully revealed"][blurLevel];controls(q)}
+function rotate(){const q=cur();if(!q||q.type!=="shape"||rotated)return;rotated=true;const g=$("stage").querySelector(".shape g");if(g)g.setAttribute("transform","rotate(0 200 200)");if(!clued)$("hostline").textContent="Rotated to north – 2 points";controls(q)}
+function clue(){const q=cur();if(!q||q.type!=="shape"||clued)return;clued=true;$("hostline").textContent="Clue: "+q.clue;controls(q)}
+$("next").onclick=next;$("prev").onclick=prev;$("reveal").onclick=reveal;$("blur").onclick=unblur;$("rot").onclick=rotate;$("clue").onclick=clue;
+$("scoreToggle").onclick=()=>{state={r:99,i:0};go()};
+document.addEventListener("keydown",e=>{if(e.target.tagName==="INPUT")return;const k=e.key.toLowerCase();if(e.key==="ArrowRight")next();else if(e.key==="ArrowLeft")prev();else if(e.key===" "){e.preventDefault();reveal()}else if(k==="b")unblur();else if(k==="r")rotate();else if(k==="c")clue();else if(k==="s"){state={r:99,i:0};go()}});
 
-drawTeams();go();
+go();
 }
 </script>
 </body>
