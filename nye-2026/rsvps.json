@@ -8,7 +8,7 @@
   "bring": [
    {
     "cat": "desserts",
-    "item": "Persian rice pudding (with pistachios)"
+    "item": "Persian rice pudding (with caramelised pistachios)"
    },
    {
     "cat": "other",
@@ -16,7 +16,7 @@
    }
   ],
   "notes": "",
-  "at": 1798485344412
+  "at": 1798753671541
  },
  {
   "id": "943e9aed-9ffc-4c74-a74b-75425ecbe2a3",
@@ -28,6 +28,10 @@
    {
     "cat": "starters",
     "item": "Tabbouleh and spanakopita"
+   },
+   {
+    "cat": "desserts",
+    "item": "Fudge"
    }
   ],
   "notes": "",
